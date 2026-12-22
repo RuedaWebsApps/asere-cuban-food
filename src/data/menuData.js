@@ -79,6 +79,7 @@ export const MENU_ITEMS = [
     ],
     tag: "Plato Estrella",
     image: "/images/pernil-menu.jpg",
+    isCutout: false,
     includesSide: true,
     popular: true
   },
@@ -93,7 +94,8 @@ export const MENU_ITEMS = [
       { label: "1 lb", price: 21.99 }
     ],
     tag: "Clásico Nacional",
-    image: null,
+    image: "/images/ropa-vieja.png",
+    isCutout: true,
     includesSide: true,
     popular: true
   },
@@ -108,7 +110,62 @@ export const MENU_ITEMS = [
       { label: "1 lb", price: 17.99 }
     ],
     tag: "Sabor Tradicional",
-    image: null,
+    image: "/images/bistec-encebollado.png",
+    isCutout: true,
+    includesSide: true
+  },
+  {
+    id: "chilindron-cordero",
+    name: "Chilindrón de Cordero",
+    category: "principales",
+    description: "Cordero estofado lentamente con vino seco, pimientos asados, aceitunas, ajo y sofrito cubano de sabor robusto y tierno.",
+    prices: { half: 14.99, full: 26.99 },
+    portions: [
+      { label: "½ lb", price: 14.99 },
+      { label: "1 lb", price: 26.99 }
+    ],
+    tag: "Especialidad",
+    image: "/images/chilindron-cordero.png",
+    isCutout: true,
+    includesSide: true
+  },
+  {
+    id: "fricase",
+    name: "Fricasé de Res",
+    category: "principales",
+    description: "Guiso tradicional hogareño de res en salsa criolla reducida con papas tiernas, pimientos dulces y especias de la isla.",
+    prices: { half: 7.50, full: 13.00 },
+    portions: [
+      { label: "½ lb", price: 7.50 },
+      { label: "1 lb", price: 13.00 }
+    ],
+    tag: "Receta Clásica",
+    image: "/images/fricase-res.png",
+    isCutout: true,
+    includesSide: true
+  },
+  {
+    id: "cerdo-en-cazuela",
+    name: "Cerdo en Cazuela",
+    category: "principales",
+    description: "Corte jugoso de cerdo cocinado lentamente en su propio jugo con mojo criollo de ajo, orégano y especias tradicionales cubanas.",
+    prices: null,
+    price: null,
+    tag: "Nuevo en Carta",
+    image: "/images/cerdo-cazuela.png",
+    isCutout: true,
+    includesSide: true
+  },
+  {
+    id: "higado-a-la-italiana",
+    name: "Hígado a la Italiana",
+    category: "principales",
+    description: "Tiras tiernas de hígado salteadas al momento con cebolla blanca, pimientos verdes y rojos frescos y toque de vino seco criollo.",
+    prices: null,
+    price: null,
+    tag: "Nuevo en Carta",
+    image: "/images/higado-italiana.png",
+    isCutout: true,
     includesSide: true
   },
   {
@@ -154,20 +211,6 @@ export const MENU_ITEMS = [
     includesSide: true
   },
   {
-    id: "chilindron-cordero",
-    name: "Chilindrón de Cordero",
-    category: "principales",
-    description: "Cordero estofado lentamente con vino seco, pimientos asados, aceitunas, ajo y sofrito cubano de sabor robusto y tierno.",
-    prices: { half: 14.99, full: 26.99 },
-    portions: [
-      { label: "½ lb", price: 14.99 },
-      { label: "1 lb", price: 26.99 }
-    ],
-    tag: "Especialidad",
-    image: null,
-    includesSide: true
-  },
-  {
     id: "picadillo-campesina",
     name: "Picadillo a la Campesina",
     category: "principales",
@@ -181,20 +224,6 @@ export const MENU_ITEMS = [
     image: null,
     includesSide: true
   },
-  {
-    id: "fricase",
-    name: "Fricasé Cubano",
-    category: "principales",
-    description: "Guiso tradicional hogareño en salsa criolla reducida con papas tiernas, pimientos dulces y especias de la isla.",
-    prices: { half: 7.50, full: 13.00 },
-    portions: [
-      { label: "½ lb", price: 7.50 },
-      { label: "1 lb", price: 13.00 }
-    ],
-    tag: "Receta Clásica",
-    image: null,
-    includesSide: true
-  },
 
   // ESPECIALES & SOPAS
   {
@@ -205,6 +234,7 @@ export const MENU_ITEMS = [
     price: 12.99,
     tag: "Especialidad",
     image: "/images/sandwich-menu.jpg",
+    isCutout: false,
     popular: true
   },
   {
@@ -236,6 +266,7 @@ export const MENU_ITEMS = [
     price: 7.99,
     tag: "Hecho a Mano",
     image: "/images/tamales-menu.jpg",
+    isCutout: false,
     popular: true
   },
   {
@@ -245,7 +276,8 @@ export const MENU_ITEMS = [
     description: "Yuca cocida tierna bañada con mojo criollo caliente de ajo dorado y naranja agria, coronada con chicharrones crocantes.",
     price: 8.00,
     tag: "Favorito",
-    image: "/images/yuca-menu.jpg"
+    image: "/images/yuca-menu.jpg",
+    isCutout: false
   },
   {
     id: "tostones",

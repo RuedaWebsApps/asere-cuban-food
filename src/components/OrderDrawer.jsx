@@ -106,7 +106,11 @@ export default function OrderDrawer({ isOpen, onClose, cartItems, onUpdateQty, o
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-16 h-16 rounded-lg object-cover shrink-0 border border-white/10"
+                        className={`w-16 h-16 rounded-lg shrink-0 border border-white/10 ${
+                          item.isCutout
+                            ? 'object-contain bg-[#0b1424] p-1'
+                            : 'object-cover'
+                        }`}
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-lg bg-[#132038] border border-[#d9a441]/20 flex items-center justify-center shrink-0 text-[#d9a441]">

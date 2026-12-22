@@ -28,19 +28,26 @@ export default function Menu({ onAddToCart }) {
 
   const handleAddItem = (item) => {
     const isMain = item.category === 'principales';
+    const hasPortionPrices = Boolean(item.prices);
     const portionKey = selectedPortions[item.id] || 'half';
-    const price = isMain ? item.prices[portionKey] : item.price;
-    const portionLabel = isMain ? (portionKey === 'half' ? '½ lb' : '1 lb') : null;
-    const side = isMain ? (selectedSides[item.id] || FREE_SIDES[1]) : null;
+    const price = isMain
+      ? hasPortionPrices
+        ? item.prices[portionKey]
+        : null
+      : item.price;
+    const portionLabel =
+      isMain && hasPortionPrices ? (portionKey === 'half' ? '½ lb' : '1 lb') : null;
+    const side = isMain ? selectedSides[item.id] || FREE_SIDES[1] : null;
 
     onAddToCart({
-      id: `${item.id}-${portionKey}-${side || 'noside'}`,
+      id: `${item.id}-${hasPortionPrices ? portionKey : 'std'}-${side || 'noside'}`,
       baseId: item.id,
       name: item.name,
       portionLabel,
       side,
       price,
-      image: item.image
+      image: item.image,
+      isCutout: Boolean(item.isCutout)
     });
   };
 
@@ -94,8 +101,13 @@ export default function Menu({ onAddToCart }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredItems.map((item) => {
             const isMain = item.category === 'principales';
+            const hasPortionPrices = Boolean(item.prices);
             const portionKey = selectedPortions[item.id] || 'half';
-            const currentPrice = isMain ? item.prices[portionKey] : item.price;
+            const currentPrice = isMain
+              ? hasPortionPrices
+                ? item.prices[portionKey]
+                : null
+              : item.price;
             const currentSide = selectedSides[item.id] || FREE_SIDES[1];
             const hasImage = Boolean(item.image);
 
@@ -106,13 +118,22 @@ export default function Menu({ onAddToCart }) {
                   hasImage ? 'sm:flex-row' : ''
                 }`}
               >
-                {/* Only render photo panel when item has an authorized photo */}
                 {hasImage && (
-                  <div className="sm:w-48 md:w-52 shrink-0 relative aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#0a1220]">
+                  <div
+                    className={`sm:w-52 md:w-56 shrink-0 relative aspect-[4/3] sm:aspect-auto overflow-hidden flex items-center justify-center ${
+                      item.isCutout
+                        ? 'bg-[radial-gradient(circle_at_center,_rgba(29,44,74,0.9)_0%,_rgba(8,14,26,1)_85%)] p-3 border-b sm:border-b-0 sm:border-r border-white/5'
+                        : 'bg-[#0a1220]'
+                    }`}
+                  >
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className={
+                        item.isCutout
+                          ? 'w-full h-full max-h-52 sm:max-h-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)] transition-transform duration-300 hover:scale-105'
+                          : 'w-full h-full object-cover'
+                      }
                       loading="lazy"
                     />
                   </div>
@@ -151,33 +172,35 @@ export default function Menu({ onAddToCart }) {
                     {/* Controls for Main Dishes */}
                     {isMain && (
                       <div className="mt-4 pt-3.5 border-t border-white/10 space-y-3">
-                        <div className="grid grid-cols-2 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handlePortionChange(item.id, 'half')}
-                            className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer tabular-nums ${
-                              portionKey === 'half'
-                                ? 'bg-[#c82829] text-white'
-                                : 'bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10'
-                            }`}
-                          >
-                            <span>½ Libra</span>
-                            <span>${item.prices.half.toFixed(2)}</span>
-                          </button>
+                        {hasPortionPrices && (
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handlePortionChange(item.id, 'half')}
+                              className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer tabular-nums ${
+                                portionKey === 'half'
+                                  ? 'bg-[#c82829] text-white'
+                                  : 'bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10'
+                              }`}
+                            >
+                              <span>½ Libra</span>
+                              <span>${item.prices.half.toFixed(2)}</span>
+                            </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handlePortionChange(item.id, 'full')}
-                            className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer tabular-nums ${
-                              portionKey === 'full'
-                                ? 'bg-[#c82829] text-white'
-                                : 'bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10'
-                            }`}
-                          >
-                            <span>1 Libra</span>
-                            <span>${item.prices.full.toFixed(2)}</span>
-                          </button>
-                        </div>
+                            <button
+                              type="button"
+                              onClick={() => handlePortionChange(item.id, 'full')}
+                              className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer tabular-nums ${
+                                portionKey === 'full'
+                                  ? 'bg-[#c82829] text-white'
+                                  : 'bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10'
+                              }`}
+                            >
+                              <span>1 Libra</span>
+                              <span>${item.prices.full.toFixed(2)}</span>
+                            </button>
+                          </div>
+                        )}
 
                         <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
                           <label className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider shrink-0">
@@ -202,7 +225,7 @@ export default function Menu({ onAddToCart }) {
                   {/* Card Footer */}
                   <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                     <span className="text-[11px] text-stone-400 font-medium">
-                      {isMain
+                      {isMain && hasPortionPrices
                         ? `Porción ${portionKey === 'half' ? '½ lb' : '1 lb'} + guarnición`
                         : currentPrice != null
                           ? 'Porción individual'
@@ -231,7 +254,7 @@ export default function Menu({ onAddToCart }) {
               No encontramos platos con ese nombre
             </h3>
             <p className="text-xs text-stone-400 mt-1">
-              Prueba con términos como "pernil", "tamales", "yuca" o cambia de categoría.
+              Prueba con términos como "pernil", "tamales", "ropa vieja" o cambia de categoría.
             </p>
           </div>
         )}
